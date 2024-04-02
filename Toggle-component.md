@@ -8,7 +8,7 @@ De component moet togglen wanneer de gebruiker er op klikt en deze state behoude
 
 ## Schetsen
 
-![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/b4dcba8a-b8a5-4098-a635-7765cd6d1684)
+![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/a6e0c8b6-7e39-4277-aecd-9e15d3823f63)
 
 # Laag 1
 
