@@ -6,6 +6,13 @@ Een accordion-type component, waarbij er 3 knoppen zichtbaar zijn, die ieder ind
 
 Het component moet kunnen openen en sluiten. Hiervoor is alleen HTML nodig.
 
+## Code beschrijving
+
+`<details>` elementen met een `<summary>` en `<p>`. In iedere `<summary>` zit een `<svg>` element voor het plus icoon.
+
+Door middel van de css selector `input[type="radio"]:checked` wordt onderscheid gemaakt tussen een geopend en gesloten element.
+De SVG wordt geanimeerd met een css transitie die het 45 graden draait.
+
 ## Schetsen
 
 ![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/9231efbd-cb9d-4553-816c-baa18687091a)
