@@ -6,6 +6,15 @@ Een rating component, waarbij je op een ster kunt klikken, en daarmee een rating
 
 Je moet een rating kunnen selecteren en deze kunnen opsturen naar een API endpoint.
 
+## Code beschrijving
+
+`<form>` element met vijf `<input type="radio">` elementen en een `<button type="submit">`.
+
+Door middel van CSS krijgen de radio elementen een background-image van een ster. 
+Via CSS psuedo-selectors `:checked` en `:hover` wordt de background-image vervangen met een lege of volle ster.
+
+Via client side Javascript wordt de submit knop verborgen en wordt de form gesubmit wanneer je op een ster klikt. Dit zorgt voor een betere gebruikservaring als Javascript enabled is, maar werkt nog steeds als Javascript disabled is.
+
 ## Schetsen
 
 ![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/b4dcba8a-b8a5-4098-a635-7765cd6d1684)
