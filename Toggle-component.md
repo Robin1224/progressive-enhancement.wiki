@@ -6,6 +6,13 @@ Een iOS style toggle component. Werkt als een checkbox om en kan aan of uit geze
 
 De component moet togglen wanneer de gebruiker er op klikt en deze state behouden.
 
+## Code beschrijving
+
+`<label>` element met daarin een `<checkbox>` en `<div>`.
+
+De checkbox wordt verborgen, maar houdt de state van het component bij. De styling wordt gedaan via de div, met een `::after` en een `::before`. 
+Op basis van de CSS selector `input[type="checkbox"]:checked` wordt de styling aangepast om de toggle groen te maken en de `::after` te verschuiven. Dit gebeurt via CSS transitions en de `translate` property.
+
 ## Schetsen
 
 ![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/a6e0c8b6-7e39-4277-aecd-9e15d3823f63)
