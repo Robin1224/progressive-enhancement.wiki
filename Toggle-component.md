@@ -16,16 +16,13 @@ Voor laag 1 heb ik alleen de HTML toegevoegd, zodat ik de core functionaliteit h
 
 Benodigde HTML:
 ```html
-<form method="post">
-  <input type="radio" id="rating-1" name="rating" value="1">
-  <input type="radio" id="rating-2" name="rating" value="2">
-  <input type="radio" id="rating-3" name="rating" value="3">
-  <input type="radio" id="rating-4" name="rating" value="4">
-  <input type="radio" id="rating-5" name="rating" value="5">
-
-  <button type="submit">Submit</button>
-</form>
+<label class="form-switch">
+  <input type="checkbox">
+  <div></div>
+</label>
 ```
+
+De lege div wordt uiteindelijk gebruikt voor de visuele elementen van de toggle, op basis van de status die de checkbox input heeft.
 
 ## Tests
 
@@ -35,78 +32,94 @@ Geteste browsers/devices:
 * iPhone 11 Pro - iOS 17 (Safari)
 * OSX Mavericks - Safari 7.1
 
-![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/6d79c6d9-a6c8-48fc-b648-e1413d5b7573)
+![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/0e78a111-0388-4679-9943-882a723f4516)
 
 # Laag 2
 
-In laag 2 heb ik CSS toegevoegd, zodat het component er iets meer uitziet zoals in de demo video.
+In laag 2 heb ik CSS toegevoegd, zodat het component er uitziet zoals in de demo video.
 
 Benodigde CSS:
 ```css
-form input[type="radio"] {
-  appearance: none;
-  height: 2rem;
-  width: 2rem;
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="%2366E5BF" d="M32 12.408l-11.056-1.607-4.944-10.018-4.944 10.018-11.056 1.607 8 7.798-1.889 11.011 9.889-5.199 9.889 5.199-1.889-11.011 8-7.798z"></path></svg>');
-  background-repeat: no-repeat;
-  background-size: cover;
-  margin-left: 0;
-  margin-right: 0;
+.form-switch {
+  display: inline-block;
+  cursor: pointer;
 }
 
-input[type="radio"]:checked ~ input[type="radio"] {
-  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="%2366E5BF" d="M32 12.408l-11.056-1.607-4.944-10.018-4.944 10.018-11.056 1.607 8 7.798-1.889 11.011 9.889-5.199 9.889 5.199-1.889-11.011 8-7.798zM16 23.547l-6.983 3.671 1.334-7.776-5.65-5.507 7.808-1.134 3.492-7.075 3.492 7.075 7.807 1.134-5.65 5.507 1.334 7.776-6.983-3.671z"></path></svg>');
+.form-switch div {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.5rem;
+  width: 46px;
+  height: 26px;
+  background-color: #bfb9b9;
+  border-radius: 23px;
+  vertical-align: text-bottom;
+  transition: all 0.3s linear;
 }
 
-input[type="radio"]:hover ~ input[type="radio"] {
-  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="%2366E5BF" d="M32 12.408l-11.056-1.607-4.944-10.018-4.944 10.018-11.056 1.607 8 7.798-1.889 11.011 9.889-5.199 9.889 5.199-1.889-11.011 8-7.798zM16 23.547l-6.983 3.671 1.334-7.776-5.65-5.507 7.808-1.134 3.492-7.075 3.492 7.075 7.807 1.134-5.65 5.507 1.334 7.776-6.983-3.671z"></path></svg>') !important;
+.form-switch div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 42px;
+  height: 22px;
+  background-color: #bfb9b9;
+  border-radius: 11px;
+  transform: translate(2px, 2px) scale(1, 1);
+  transition: all 0.25s linear;
+}
+
+.form-switch div::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  background-color: #fff;
+  border-radius: 11px;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.24);
+  transform: translate(2px, 2px);
+  transition: all 0.2s ease-in-out;
+}
+
+.form-switch:active div::after {
+  width: 28px;
+  transform: translate(2px, 2px);
+}
+
+.form-switch:active input:checked + div::after {
+  transform: translate(16px, 2px);
+}
+
+.form-switch input {
+  display: none;
+}
+
+.form-switch input:checked + div {
+  background-color: #4bd763;
+}
+
+.form-switch input:checked + div::before {
+  transform: translate(18px, 2px) scale(0, 0);
+}
+
+.form-switch input:checked + div::after {
+  transform: translate(22px, 2px);
 }
 ```
 
 ## Tests
 
-Uit de test blijkt dat mijn CSS niet ondersteund is in oude versies van Safari. Hierbij werkt de website nog wel maar is de styling niet aanwezig. De core functionaliteit is echter nog wel voldoende en de gebruiker kan het rating systeem nog steeds gebruiken.
+Uit de test blijkt dat mijn CSS niet ondersteund is in oude versies van Safari. De styling werkt niet zoals verwacht, maar is nog steeds bruikbaar. In een website in productie zou het een goed idee zijn om fallback functies te maken voor de CSS, maar in deze leertaak heb ik geen oplossing kunnen vinden voor dit probleem.
 
 Geteste browsers/devices:
 * Windows 10 - Edge 118
 * iPhone 11 Pro - iOS 17 (Safari)
 * OSX Mavericks - Safari 7.1
 
-![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/2be759ee-e041-459f-a134-9e660c35955e)
-![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/42873904-4554-4e4f-a888-76d776af4433)
+![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/974a9248-cd7f-454d-9ac3-5f5b57b13881)
+![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/50ed4237-c018-47f9-a2a4-d17c9231c10b)
 
 # Laag 3
 
-In laag 3 heb ik door middel van client side javascript de submit knop verborgen, en jeb ik met een event listener op de radio input ervoor gezorgd dat de form automatisch gesubmit wordt wanneer de gebruiker op een van de sterren klikt.
-
-Toegevoegde javascript:
-```js
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const radios = document.querySelectorAll(
-      'input[type="radio"][name="rating"]'
-    );
-    const form = document.querySelector("form");
-
-    radios.forEach((radio) => {
-      radio.addEventListener("change", (event) => {
-        if (event.target.checked) {
-          form.submit();
-        }
-      });
-    });
-
-    document.querySelector("button").classList.add("hidden");
-  });
-</script>
-```
-
-## Tests
-
-Deze versie werkt op alle geteste browsers en devices. Echter ziet de form er nog wel hetzelfde uit op de oude versie van Safari.
-Geteste browsers/devices:
-* Windows 10 - Edge 118
-* iPhone 11 Pro - iOS 17 (Safari)
-* OSX Mavericks - Safari 7.1
-
-![image](https://github.com/Robin1224/progressive-enhancement/assets/81151231/976ea21d-a8bc-488d-845d-572f056c8455)
+Nog meer code was bij dit component niet nodig
